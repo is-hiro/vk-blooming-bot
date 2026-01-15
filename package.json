@@ -1,0 +1,16 @@
+{
+  "name": "vk",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "killhiro",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@vk-io/hear": "^1.1.1",
+    "dotenv": "^17.2.3",
+    "vk-io": "^4.10.1"
+  }
+}
