@@ -1,14 +1,19 @@
-'use strict'
-require('dotenv').config()
-const config = require('./config.json')
-const {VK} = require('vk-io')
-const {HearManager} = require('@vk-io/hear')
-const { listener } = require('./handlers/listener')
+import dotenv from 'dotenv'
+import { VK } from 'vk-io'
+import { connectDB } from './db/connect.js'
+import { listener } from './handlers/listener.js'
 
-const vk = new VK({
-    token: config.token
+dotenv.config()
+
+export const vk = new VK({
+	token: process.env.TOKEN,
 })
 
-const command = new HearManager()
-vk.updates.on('message', listener)
-vk.updates.start().then(() => console.log('Started!')).catch(e => console.log(e))
+vk.updates.on('message_new', listener)
+vk.updates
+	.start()
+	.then(async () => {
+		console.log('Bot Started!')
+		await connectDB()
+	})
+	.catch(e => console.log(e))

@@ -1,11 +1,24 @@
-const about = require("./funcs/about")
-const { greeting } = require("./funcs/greetings")
+import { checkUser } from '../db/methods/user.js'
+import { about } from './funcs/about.js'
+import { greeting } from './funcs/greetings.js'
+import { warn } from './funcs/warns.js'
 
-const listener = (ctx) => {
-    const msg = ctx.text.toLowerCase()
+export const listener = async ctx => {
+	console.log(ctx)
+	if (!ctx.text) return next()
 
-    if(msg.startsWith('приветствие')) return greeting(ctx)
-    if(msg.startsWith('участник')) return about(ctx)
+	await checkUser(ctx)
+
+	const msg = ctx.text.toLowerCase().trim()
+
+	if (msg.startsWith('приветствие')) {
+		greeting(ctx)
+	}
+
+	if (msg.startsWith('участник')) {
+		about(ctx)
+	}
+	if (msg.startsWith('пред')) {
+		warn(ctx)
+	}
 }
-
-module.exports = {listener}
